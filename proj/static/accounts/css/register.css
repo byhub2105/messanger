@@ -1,0 +1,30 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.container{
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 auto;
+}
+.flex{
+    display: flex;
+}
+li{
+    list-style: none;
+}
+ul{
+    list-style: none;
+}
+/*---------- main---------- */
+.form{
+    .form-errors{
+        color: red;
+        background-color: #ffebeb;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        
+    }
+}

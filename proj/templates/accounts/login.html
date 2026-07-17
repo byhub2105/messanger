@@ -1,0 +1,35 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід</title>
+    <link rel="stylesheet" href="{% static 'accounts/login.css'%}">
+</head>
+
+<body>
+    <section>
+        <div class="container">
+            <div class="sec1-wrap">
+                <div class="sec1-menu">
+                    <div class="sec1-register">
+                        <a href="{% url 'register'%}">Зареєструватись</a>
+                    </div>
+                    <form class="login_form" method="post">
+                        <ul>
+                            {%csrf_token%}
+                            <li>{{form.username}}</li>
+                            <li>{{form.password}}</li>
+                        </ul>
+                        <button type="submit">Увійти</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

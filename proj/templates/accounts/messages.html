@@ -1,0 +1,84 @@
+{% extends 'accounts/base.html'%}
+{%load static%}
+{%block body%}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої повідомлення</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/messages.css' %}">
+</head>
+<body>
+
+<div class="messages-page-wrapper">
+    
+    <div class="messages-container">
+        
+        <section class="inbox-section">
+            <h2>Вхідні повідомлення</h2>
+            
+            <div class="messages-list">
+                {% if received_messages %}
+                    {% for msg in received_messages %}
+                        <div class="message-card {% if not msg.is_read %}unread{% endif %}">
+                            <div class="message-header">
+                                <span class="message-sender">Від: <strong>{{ msg.sender.username }}</strong></span>
+                                <span class="message-date">{{ msg.created_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                            <h4 class="message-subject">Тема: {{ msg.subject }}</h4>
+                            <p class="message-body">{{ msg.body }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-notice">У вас немає вхідних повідомлень.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="compose-section">
+            <h2>Надіслати повідомлення</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="compose-form">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="{{ form.recipient.id_for_label }}">Отримувач:</label>
+                    {{ form.recipient }}
+                    {% if form.recipient.errors %}
+                        <span class="field-error">{{ form.recipient.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.subject.id_for_label }}">Тема:</label>
+                    {{ form.subject }}
+                    {% if form.subject.errors %}
+                        <span class="field-error">{{ form.subject.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.body.id_for_label }}">Текст повідомлення:</label>
+                    {{ form.body }}
+                    {% if form.body.errors %}
+                        <span class="field-error">{{ form.body.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-send">Надіслати </button>
+            </form>
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
+{%endblock%}

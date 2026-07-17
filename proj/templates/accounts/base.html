@@ -1,0 +1,37 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title%}{%endblock%}</title>
+    <link rel="stylesheet" href="{%static 'accounts/css/style.css'%}">
+</head>
+
+<body>
+    <main>
+        <header>
+            <div class="container">
+                <div class="header-wrap flex">
+                    <div class="header-profile">
+                        <h1><a href="{%url 'profile'%}">{{profile.user}}</a></h1>
+                    </div>
+                    <div class="header-category">
+                        <a href="{%url 'dashboard'%}">Головна</a>
+                        <a href="{% url 'messages_inbox'%}">Повідомлення</a>
+                    </div>
+                    <div class="header-logout">
+                        <form action="{% url 'logout'%}" method="post">
+                            {% csrf_token %}
+                            <button type="submit">Вийти</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+        {%block body%}{%endblock%}
+    </main>
+</body>
+
+</html>
